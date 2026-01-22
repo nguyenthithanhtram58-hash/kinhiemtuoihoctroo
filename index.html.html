@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kỉ niệm tuổi học trò</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f4f7ff;
+}
+.welcome{
+    background: linear-gradient(135deg, #8e44ad, #ff9ff3);
+    color:white;
+    overflow:hidden;
+    white-space:nowrap;
+    padding:30px 0;
+}
+.welcome span{
+    font-size:46px;
+    font-weight:bold;
+    display:inline-block;
+    padding-left:100%;
+    animation: run 10s linear infinite;
+}
+@keyframes run{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-100%); }
+}
+.banner{
+    background: linear-gradient(135deg, #1e90ff, #ff69b4);
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+.banner h1{ font-size:36px; margin:0; }
+.banner h2{ font-size:24px; margin:10px 0; }
+.banner p{ font-size:18px; font-style:italic; }
+.section{
+    background:white;
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+input{
+    width:100%;
+    padding:8px;
+    margin-top:8px;
+}
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+}
+.photo{
+    margin:10px;
+    text-align:center;
+    cursor:pointer;
+}
+.photo img{
+    width:150px;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.3);
+}
+.photo p{
+    margin:5px 0;
+    font-size:14px;
+    font-weight:bold;
+}
+.modal{
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+}
+.modal img{
+    max-width:80%;
+    max-height:80%;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+<div class="welcome">
+    <span>✨ CHÀO MỪNG TỚI NƠI LƯU GIỮ THANH XUÂN ✨</span>
+</div>
+<div class="banner">
+    <h1>KỈ NIỆM TUỔI HỌC TRÒ</h1>
+    <h2>Dự án Tin học 12</h2>
+    <p>“Thanh xuân của bạn hãy để lại nơi đây”</p>
+</div>
+<div class="section">
+    <h3>🔍 Tìm kiếm ảnh theo tên người đăng</h3>
+    <input type="text" id="search" placeholder="Nhập tên người đăng..." onkeyup="searchImage()">
+</div>
+<div class="section">
+    <h3>Thông tin người đăng ảnh</h3>
+    <input type="text" id="name" placeholder="Họ và tên">
+    <input type="text" id="class" placeholder="Lớp">
+    <input type="text" id="school" placeholder="Trường">
+</div>
+<div class="section">
+    <h3>Chọn ảnh để lưu</h3>
+    <input type="file" accept="image/*" onchange="saveImage(event)">
+</div>
+<div class="section">
+    <h3>Xem lại ảnh đã lưu</h3>
+    <div class="gallery" id="gallery"></div>
+</div>
+<div class="modal" id="modal" onclick="closeModal()">
+    <img id="modalImg">
+</div>
+<script>
+function saveImage(event){
+    const name = document.getElementById("name").value;
+    const cls = document.getElementById("class").value;
+    const school = document.getElementById("school").value;
+    if(name === "" || cls === "" || school === ""){
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+    const photo = document.createElement("div");
+    photo.className = "photo";
+    photo.setAttribute("data-name", name.toLowerCase());
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(event.target.files[0]);
+    img.onclick = () => openModal(img.src);
+    const caption = document.createElement("p");
+    caption.innerHTML = `${name}<br>Lớp ${cls} - ${school}`;
+    photo.appendChild(img);
+    photo.appendChild(caption);
+    document.getElementById("gallery").appendChild(photo);
+}
+function openModal(src){
+    document.getElementById("modalImg").src = src;
+    document.getElementById("modal").style.display = "flex";
+}
+function closeModal(){
+    document.getElementById("modal").style.display = "none";
+}
+function searchImage(){
+    const key = document.getElementById("search").value.toLowerCase();
+    const photos = document.querySelectorAll(".photo");
+    photos.forEach(p=>{
+        p.style.display = p.getAttribute("data-name").includes(key) ? "block" : "none";
+    });
+}
+</script>
+</body>
+</html>
+
